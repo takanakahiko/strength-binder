@@ -1,5 +1,11 @@
 import { User } from '@firebase/auth-types'
-import { FC, createContext, useEffect, useState } from 'react'
+import {
+  FC,
+  PropsWithChildren,
+  createContext,
+  useEffect,
+  useState,
+} from 'react'
 import firebase from '../utils/Firebase'
 
 type AuthContextProps = {
@@ -8,7 +14,7 @@ type AuthContextProps = {
 
 const AuthContext = createContext<AuthContextProps>({ currentUser: undefined })
 
-const AuthProvider: FC = ({ children }) => {
+const AuthProvider: FC<PropsWithChildren> = ({ children }) => {
   const [currentUser, setCurrentUser] = useState<User | null | undefined>(
     undefined
   )
