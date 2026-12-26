@@ -27,7 +27,9 @@ import { AuthContext } from '../../contexts/Auth'
 
 const Chart = dynamic(() => import('react-apexcharts'), { ssr: false })
 
-export default function Result(_props: NextPage & { pid: string }): JSX.Element {
+export default function Result(
+  _props: NextPage & { pid: string }
+): JSX.Element {
   const { currentUser } = useContext(AuthContext)
   const { colorMode, toggleColorMode } = useColorMode()
 
@@ -111,7 +113,7 @@ export default function Result(_props: NextPage & { pid: string }): JSX.Element 
                 name="Segun Adebayo"
                 src={currentUser ? currentUser.photoURL : ''}
               />
-              <Text py={2}>
+              <Box py={2}>
                 <Heading as="h1" size="2xl" mt={10} fontWeight="900">
                   {currentUser ? currentUser.displayName : ''}
                 </Heading>
@@ -120,7 +122,7 @@ export default function Result(_props: NextPage & { pid: string }): JSX.Element 
                     @takanakahiko
                   </Tag>
                 </Text>
-              </Text>
+              </Box>
             </Stack>
 
             <SimpleGrid columns={{ base: 1, md: 2 }} spacing="3">
